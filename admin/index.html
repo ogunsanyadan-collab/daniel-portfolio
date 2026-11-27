@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Admin</title>
+<style>
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+  --bg: #131313;
+  --panel: #202020;
+  --border: #353535;
+  --text: #f5f5f5;
+  --muted: #aaa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+button, input, textarea, select { font: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid #555;
+  background: #292929;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+button.primary {
+  background: #f5f5f5;
+  color: #181818;
+  border-color: #f5f5f5;
+  font-weight: 650;
+}
+button.danger { color: #ff9b9b; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+input, textarea, select {
+  width: 100%;
+  border: 1px solid #454545;
+  background: #191919;
+  color: white;
+  padding: 11px;
+  border-radius: 10px;
+}
+textarea { min-height: 100px; resize: vertical; }
+label { display: block; margin: 12px 0 6px; color: #ccc; font-size: 13px; }
+h1 { font-size: 25px; letter-spacing: -.7px; }
+h2 { font-size: 18px; }
+p { line-height: 1.55; }
+small, .muted { color: var(--muted); }
+.wrap { max-width: 1180px; margin: auto; padding: 26px 18px 70px; }
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.narrow { max-width: 510px; margin: 9vh auto; }
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0; }
+.tabs button.active { background: #eee; color: #181818; }
+section[hidden], div[hidden] { display: none !important; }
+.item {
+  border: 1px solid #393939;
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.item span { overflow-wrap: anywhere; }
+.pill {
+  border: 1px solid #555;
+  border-radius: 99px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #ddd;
+}
+#message {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: #263b30;
+  border: 1px solid #52725a;
+  display: none;
+}
+#message.error { background: #442425; border-color: #a24b4b; }
+.subtle { font-size: 13px; color: #aaa; }
+a { color: #ddd; }
+hr { border: 0; border-top: 1px solid #393939; margin: 22px 0; }
+@media (max-width: 680px) {
+  .grid { grid-template-columns: 1fr; }
+  .wrap { padding: 16px; }
+  .panel { padding: 16px; }
+  .item { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<div class="bar">
+  <div>
+    <h1>Portfolio Admin</h1>
+    <small>Private content manager · <a href="/">View website ↗</a></small>
+  </div>
+  <button id="logout" hidden>Sign out</button>
+</div>
+
+<div id="message" role="status"></div>
+
+<section id="setup" class="panel narrow" hidden>
+  <h2>Connect Supabase</h2>
+  <p class="muted">
+    Enter your project URL and publishable key.
+    These are public client settings, not secret credentials.
+    They are saved in this browser only.
+  </p>
+  <label>Supabase Project URL</label>
+  <input id="url" placeholder="https://your-project.supabase.co" autocomplete="off">
+  <label>Publishable key</label>
+  <input id="key" placeholder="sb_publishable_..." autocomplete="off">
+  <div class="buttons">
+    <button class="primary" id="connect">Save connection</button>
+  </div>
+  <p class="subtle">Never enter the secret key, service-role key or database password.</p>
+</section>
+
+<section id="signin" class="panel narrow" hidden>
+  <h2>Admin sign in</h2>
+  <p class="muted">
+    Use the email and password you created under Supabase Authentication → Users.
+  </p>
+  <form id="loginform">
+    <label>Email</label>
+    <input id="email" type="email" required autocomplete="username">
+    <label>Password</label>
+    <input id="password" type="password" required autocomplete="current-password">
+    <div class="buttons">
+      <button class="primary" type="submit">Sign in</button>
+      <button type="button" id="reconfigure">Connection settings</button>
+    </div>
+  </form>
+</section>
+
+<section id="dashboard" hidden>
+
+<nav class="tabs" aria-label="Admin sections">
+  <button data-tab="projects" class="active">Projects</button>
+  <button data-tab="categories">Categories</button>
+  <button data-tab="icons">Hero software</button>
+  <button data-tab="settings">Site settings</button>
+  <button data-tab="media">Media upload</button>
+</nav>
+
+<div id="projects" class="tab panel">
+  <div class="bar">
+    <h2>Projects</h2>
+    <button id="newproject">+ New project</button>
+  </div>
+  <div id="projectlist"></div>
+  <hr>
+  <h2 id="projectheading">Edit project</h2>
+
+  <form id="projectform">
+    <input id="projectid" type="hidden">
+    <div class="grid">
+      <div>
+        <label>Title</label>
+        <input id="ptitle" required placeholder="UnifiedPod">
+      </div>
+      <div>
+        <label>Slug (URL identifier)</label>
+        <input id="pslug" required placeholder="unifiedpod">
+      </div>
+      <div>
+        <label>Category</label>
+        <select id="pcategory">
+          <option value="">Uncategorised</option>
+        </select>
+      </div>
+      <div>
+        <label>Year</label>
+        <input id="pyear" placeholder="2026">
+      </div>
+      <div>
+        <label>My role</label>
+        <input id="prole" placeholder="Brand Identity Designer">
+      </div>
+      <div>
+        <label>Status</label>
+        <select id="pstatus">
+          <option value="draft">Draft</option>
+          <option value="published">Published</option>
+          <option value="archived">Archived</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Short description</label>
+    <textarea id="pshort"></textarea>
+    <label>Project overview</label>
+    <textarea id="poverview"></textarea>
+    <label>Challenge & approach</label>
+    <textarea id="pchallenge"></textarea>
+    <label>Project outcome</label>
+    <textarea id="poutcome"></textarea>
+    <label>Cover image URL</label>
+    <input id="pcover" placeholder="Use an uploaded media URL">
+    <label>Display order</label>
+    <input type="number" id="pposition" value="0">
+
+    <div class="buttons">
+      <button class="primary" type="submit">Save project</button>
+      <button id="deleteproject" class="danger" type="button" hidden>Delete project</button>
+    </div>
+  </form>
+
+  <hr>
+  <h2>Case study content blocks</h2>
+  <p class="subtle">
+    Save a project first. Add headings, text, images, galleries and videos.
+    The public website will need a renderer for these blocks.
+  </p>
+
+  <div id="blockarea" hidden>
+    <div id="blocklist"></div>
+    <form id="blockform">
+      <label>Block type</label>
+      <select id="btype">
+        <option value="image">Full-width image</option>
+        <option value="gallery">Image gallery</option>
+        <option value="text">Text</option>
+        <option value="heading">Heading</option>
+        <option value="video">Video</option>
+      </select>
+      <label>Content JSON</label>
+      <textarea id="bcontent" placeholder='{"url":"https://...","caption":"..."}' required></textarea>
+      <label>Display order</label>
+      <input id="bposition" type="number" value="0">
+      <button class="primary" type="submit">Add block</button>
+    </form>
+  </div>
+</div>
+
+<div id="categories" class="tab panel" hidden>
+  <h2>Portfolio categories</h2>
+  <div id="categorylist"></div>
+  <form id="categoryform">
+    <label>New category</label>
+    <input id="cname" required placeholder="Brand Identity">
+    <label>Display order</label>
+    <input id="cposition" type="number" value="0">
+    <div class="buttons">
+      <button class="primary">Add category</button>
+    </div>
+  </form>
+</div>
+
+<div id="icons" class="tab panel" hidden>
+  <h2>Hero software icons</h2>
+  <p class="subtle">Manage your seven creative tools. Upload icon images using the Media tab.</p>
+  <div id="iconlist"></div>
+</div>
+
+<div id="settings" class="tab panel" hidden>
+  <h2>Website settings</h2>
+  <p class="subtle">Public site content only. Never store passwords or private keys here.</p>
+  <div id="settingslist"></div>
+  <form id="settingform">
+    <label>Setting key</label>
+    <input id="skey" placeholder="hero_headline" required>
+    <label>JSON value</label>
+    <textarea id="svalue" placeholder='"I design brands and create campaigns."' required></textarea>
+    <button class="primary">Save setting</button>
+  </form>
+</div>
+
+<div id="media" class="tab panel" hidden>
+  <h2>Upload media</h2>
+  <p class="subtle">
+    Upload only images, videos and SVGs intended to be public.
+    Files are stored in your portfolio-media bucket.
+  </p>
+  <label>Choose file</label>
+  <input type="file" id="uploadfile" accept="image/*,video/mp4,video/webm,.svg">
+  <div class="buttons">
+    <button id="upload" class="primary">Upload file</button>
+  </div>
+  <label>Uploaded file URL</label>
+  <input id="uploadedurl" readonly>
+  <div class="buttons">
+    <button id="copyurl">Copy URL</button>
+  </div>
+</div>
+
+</section>
+</main>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const $ = id => document.getElementById(id);
+let sb = null;
+let selectedProject = null;
+let categories = [];
+let projects = [];
+
+function show(id) {
+  ['setup', 'signin', 'dashboard'].forEach(x => $(x).hidden = x !== id);
+  $('logout').hidden = id !== 'dashboard';
+}
+
+function notice(msg, error = false) {
+  const n = $('message');
+  n.textContent = msg;
+  n.className = error ? 'error' : '';
+  n.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => n.style.display = 'none', 7000);
+}
+
+function fail(e) {
+  notice(e?.message || String(e), true);
+}
+
+function value(id) {
+  return $(id).value.trim();
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+async function query(p) {
+  const { data, error } = await p;
+  if (error) throw error;
+  return data;
+}
+
+async function start() {
+  const url = localStorage.getItem('dp_sb_url');
+  const key = localStorage.getItem('dp_sb_key');
+
+  if (!url || !key) {
+    show('setup');
+    return;
+  }
+
+  try {
+    sb = createClient(url, key);
+    const { data: { session } } = await sb.auth.getSession();
+
+    if (!session) {
+      show('signin');
+      return;
+    }
+
+    const adminRecord = await query(
+      sb.from('portfolio_admins')
+        .select('user_id')
+        .eq('user_id', session.user.id)
+        .maybeSingle()
+    );
+
+    if (!adminRecord) {
+      await sb.auth.signOut();
+      show('signin');
+      notice('This account is not authorised as a portfolio administrator.', true);
+      return;
+    }
+
+    show('dashboard');
+    await loadAll();
+  } catch (e) {
+    show('signin');
+    fail(e);
+  }
+}
+
+$('connect').onclick = async () => {
+  const url = value('url').replace(/\/$/, '');
+  const key = value('key');
+
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)
+      || !key.startsWith('sb_publishable_')) {
+    notice('Enter a valid Supabase URL and publishable key.', true);
+    return;
+  }
+
+  localStorage.setItem('dp_sb_url', url);
+  localStorage.setItem('dp_sb_key', key);
+  await start();
+};
+
+$('reconfigure').onclick = () => {
+  show('setup');
+  $('url').value = localStorage.getItem('dp_sb_url') || '';
+  $('key').value = localStorage.getItem('dp_sb_key') || '';
+};
+
+$('loginform').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const { error } = await sb.auth.signInWithPassword({
+      email: value('email'),
+      password: $('password').value
+    });
+    if (error) throw error;
+    $('password').value = '';
+    await start();
+  } catch (err) {
+    fail(err);
+  }
+};
+
+$('logout').onclick = async () => {
+  await sb.auth.signOut();
+  show('signin');
+};
+
+for (const btn of document.querySelectorAll('[data-tab]')) {
+  btn.onclick = () => {
+    document.querySelectorAll('[data-tab]').forEach(x =>
+      x.classList.toggle('active', x === btn)
+    );
+    document.querySelectorAll('.tab').forEach(x =>
+      x.hidden = x.id !== btn.dataset.tab
+    );
+  };
+}
+
+async function loadAll() {
+  await Promise.all([
+    loadCategories(),
+    loadProjects(),
+    loadIcons(),
+    loadSettings()
+  ]);
+}
+
+// CATEGORIES
+async function loadCategories() {
+  categories = await query(
+    sb.from('portfolio_categories').select('*').order('position')
+  );
+
+  $('pcategory').innerHTML =
+    '<option value="">Uncategorised</option>' +
+    categories.map(c =>
+      `<option value="${c.id}">${escapeHtml(c.name)}</option>`
+    ).join('');
+
+  $('categorylist').innerHTML = categories.map(c =>
+    `<div class="item">
+      <span>${escapeHtml(c.name)} <small>order ${c.position}</small></span>
+      <button data-cid="${c.id}" data-vis="${!c.visible}">
+        ${c.visible ? 'Hide' : 'Show'}
+      </button>
+    </div>`
+  ).join('');
+
+  $('categorylist').querySelectorAll('[data-cid]').forEach(b => {
+    b.onclick = async () => {
+      try {
+        await query(
+          sb.from('portfolio_categories')
+            .update({ visible: b.dataset.vis === 'true' })
+            .eq('id', b.dataset.cid)
+        );
+        await loadCategories();
+      } catch (e) { fail(e); }
+    };
+  });
+}
+
+$('categoryform').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    await query(
+      sb.from('portfolio_categories').insert({
+        name: value('cname'),
+        position: Number(value('cposition')) || 0
+      })
+    );
+    $('categoryform').reset();
+    await loadCategories();
+    notice('Category saved');
+  } catch (e) { fail(e); }
+};
+
+// PROJECTS
+async function loadProjects() {
+  projects = await query(
+    sb.from('portfolio_projects').select('*').order('position')
+  );
+
+  $('projectlist').innerHTML = projects.length
+    ? projects.map(p =>
+      `<div class="item">
+        <span>
+          <b>${escapeHtml(p.title)}</b>
+          <span class="pill">${escapeHtml(p.status)}</span>
+          <br><small>${escapeHtml(p.slug)}</small>
+        </span>
+        <button data-pid="${p.id}">Edit</button>
+      </div>`
+    ).join('')
+    : '<p class="muted">No projects yet. Create your first project below.</p>';
+
+  $('projectlist').querySelectorAll('[data-pid]').forEach(b => {
+    b.onclick = () => editProject(b.dataset.pid);
+  });
+}
+
+function editProject(id) {
+  const p = projects.find(p => p.id === id);
+  selectedProject = id;
+  $('projectid').value = id;
+  $('projectheading').textContent = 'Edit: ' + p.title;
+
+  const fields = {
+    ptitle: p.title,
+    pslug: p.slug,
+    pcategory: p.category_id || '',
+    pyear: p.year || '',
+    prole: p.role || '',
+    pstatus: p.status,
+    pshort: p.short_description || '',
+    poverview: p.overview || '',
+    pchallenge: p.challenge_approach || '',
+    poutcome: p.outcome || '',
+    pcover: p.cover_image || '',
+    pposition: p.position || 0
+  };
+
+  Object.entries(fields).forEach(([field, val]) => $(field).value = val);
+
+  $('deleteproject').hidden = false;
+  $('blockarea').hidden = false;
+  loadBlocks();
+}
+
+$('newproject').onclick = () => {
+  selectedProject = null;
+  $('projectform').reset();
+  $('projectid').value = '';
+  $('projectheading').textContent = 'New project';
+  $('deleteproject').hidden = true;
+  $('blockarea').hidden = true;
+};
+
+$('projectform').onsubmit = async e => {
+  e.preventDefault();
+
+  const payload = {
+    title: value('ptitle'),
+    slug: value('pslug').toLowerCase(),
+    category_id: value('pcategory') || null,
+    year: value('pyear'),
+    role: value('prole'),
+    status: value('pstatus'),
+    short_description: value('pshort'),
+    overview: value('poverview'),
+    challenge_approach: value('pchallenge'),
+    outcome: value('poutcome'),
+    cover_image: value('pcover'),
+    position: Number(value('pposition')) || 0,
+    updated_at: new Date().toISOString()
+  };
+
+  try {
+    const saved = selectedProject
+      ? await query(
+          sb.from('portfolio_projects')
+            .update(payload).eq('id', selectedProject).select().single()
+        )
+      : await query(
+          sb.from('portfolio_projects').insert(payload).select().single()
+        );
+
+    await loadProjects();
+    editProject(saved.id);
+    notice('Project saved');
+  } catch (e) { fail(e); }
+};
+
+$('deleteproject').onclick = async () => {
+  if (!selectedProject ||
+      !confirm('Permanently delete this project and its case study blocks?')) return;
+
+  try {
+    await query(
+      sb.from('portfolio_projects').delete().eq('id', selectedProject)
+    );
+    $('newproject').click();
+    await loadProjects();
+    notice('Project deleted');
+  } catch (e) { fail(e); }
+};
+
+// CASE STUDY BLOCKS
+async function loadBlocks() {
+  if (!selectedProject) return;
+
+  const blocks = await query(
+    sb.from('case_study_blocks')
+      .select('*')
+      .eq('project_id', selectedProject)
+      .order('position')
+  );
+
+  $('blocklist').innerHTML = blocks.map(b =>
+    `<div class="item">
+      <span>
+        <b>${escapeHtml(b.block_type)}</b> · order ${b.position}
+        <br><small>${escapeHtml(JSON.stringify(b.content).slice(0,160))}</small>
+      </span>
+      <button data-bid="${b.id}">Delete</button>
+    </div>`
+  ).join('');
+
+  $('blocklist').querySelectorAll('[data-bid]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm('Delete this block?')) return;
+      try {
+        await query(
+          sb.from('case_study_blocks').delete().eq('id', btn.dataset.bid)
+        );
+        await loadBlocks();
+      } catch (e) { fail(e); }
+    };
+  });
+}
+
+$('blockform').onsubmit = async e => {
+  e.preventDefault();
+  if (!selectedProject) return;
+
+  try {
+    await query(
+      sb.from('case_study_blocks').insert({
+        project_id: selectedProject,
+        block_type: value('btype'),
+        content: JSON.parse(value('bcontent')),
+        position: Number(value('bposition')) || 0
+      })
+    );
+    $('bcontent').value = '';
+    await loadBlocks();
+    notice('Block saved');
+  } catch (e) { fail(e); }
+};
+
+// SOFTWARE ICONS
+async function loadIcons() {
+  const icons = await query(
+    sb.from('hero_software_icons').select('*').order('position')
+  );
+
+  $('iconlist').innerHTML = icons.map(i =>
+    `<form class="item iconform" data-id="${i.id}">
+      <div style="flex:1;min-width:220px">
+        <b>${escapeHtml(i.name)}</b>
+        <label>Icon URL</label>
+        <input name="image" value="${escapeHtml(i.image_url || '')}">
+        <label>Website URL</label>
+        <input name="website" value="${escapeHtml(i.website_url || '')}">
+        <label>Order</label>
+        <input name="position" type="number" value="${i.position || 0}">
+        <label>
+          <input name="visible" type="checkbox" style="width:auto"
+            ${i.visible ? 'checked' : ''}> Visible
+        </label>
+      </div>
+      <button class="primary">Save</button>
+    </form>`
+  ).join('');
+
+  $('iconlist').querySelectorAll('.iconform').forEach(f => {
+    f.onsubmit = async e => {
+      e.preventDefault();
+      try {
+        await query(
+          sb.from('hero_software_icons').update({
+            image_url: f.elements.image.value.trim(),
+            website_url: f.elements.website.value.trim(),
+            position: Number(f.elements.position.value) || 0,
+            visible: f.elements.visible.checked
+          }).eq('id', f.dataset.id)
+        );
+        await loadIcons();
+        notice('Software icon saved');
+      } catch (e) { fail(e); }
+    };
+  });
+}
+
+// SITE SETTINGS
+async function loadSettings() {
+  const settings = await query(
+    sb.from('portfolio_settings').select('key,value').order('key')
+  );
+
+  $('settingslist').innerHTML = settings.map(s =>
+    `<div class="item">
+      <span>
+        <b>${escapeHtml(s.key)}</b>
+        <br><small>${escapeHtml(JSON.stringify(s.value).slice(0,180))}</small>
+      </span>
+      <button data-skey="${escapeHtml(s.key)}">Edit</button>
+    </div>`
+  ).join('');
+
+  $('settingslist').querySelectorAll('[data-skey]').forEach(b => {
+    b.onclick = () => {
+      const s = settings.find(s => s.key === b.dataset.skey);
+      $('skey').value = s.key;
+      $('svalue').value = JSON.stringify(s.value, null, 2);
+    };
+  });
+}
+
+$('settingform').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    if (value('skey') === 'private') {
+      throw Error('Do not store private settings in this public-readable table');
+    }
+
+    await query(
+      sb.from('portfolio_settings').upsert({
+        key: value('skey'),
+        value: JSON.parse(value('svalue')),
+        updated_at: new Date().toISOString()
+      })
+    );
+    await loadSettings();
+    notice('Setting saved');
+  } catch (e) { fail(e); }
+};
+
+// MEDIA UPLOAD
+$('upload').onclick = async () => {
+  const file = $('uploadfile').files[0];
+
+  if (!file) {
+    notice('Choose a file first', true);
+    return;
+  }
+
+  if (file.size > 25 * 1024 * 1024) {
+    notice('Keep files under 25 MB for this uploader', true);
+    return;
+  }
+
+  const safeName = file.name.replace(/[^\w.\-]/g, '-');
+  const path = `uploads/${crypto.randomUUID()}-${safeName}`;
+
+  try {
+    const { error } = await sb.storage
+      .from('portfolio-media')
+      .upload(path, file, {
+        upsert: false,
+        contentType: file.type || undefined
+      });
+
+    if (error) throw error;
+
+    const { data } = sb.storage
+      .from('portfolio-media')
+      .getPublicUrl(path);
+
+    $('uploadedurl').value = data.publicUrl;
+    notice('File uploaded. Copy the URL into your project or icon field.');
+  } catch (e) { fail(e); }
+};
+
+$('copyurl').onclick = async () => {
+  if (!value('uploadedurl')) return;
+
+  try {
+    await navigator.clipboard.writeText(value('uploadedurl'));
+    notice('URL copied');
+  } catch (e) {
+    $('uploadedurl').select();
+    notice('Select and copy the URL manually');
+  }
+};
+
+start();
+</script>
+</body>
+</html>
