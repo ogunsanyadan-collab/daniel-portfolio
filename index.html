@@ -1049,18 +1049,44 @@ if (SETTINGS.email && !SETTINGS.email.startsWith('YOUR_')) {
   emailLink.href = 'mailto:' + SETTINGS.email;
 }
 
+
 const socialBox = document.getElementById('socials');
+
+const SOCIAL_ICONS = {
+  Instagram: `<svg viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20"
+      rx="5"/>
+    <circle cx="12" cy="12" r="4"/>
+    <circle cx="17.5" cy="6.5" r="1"
+      fill="currentColor" stroke="none"/>
+  </svg>`,
+
+  Behance: `<svg viewBox="0 0 24 24"
+    fill="currentColor" aria-hidden="true">
+    <text x="1" y="17.5"
+      font-size="16" font-weight="800"
+      font-family="Arial, sans-serif">Bē</text>
+  </svg>`
+};
 
 Object.entries(SETTINGS.socials).forEach(([name, url]) => {
   if (!/^https?:\/\//i.test(url)) return;
 
   const link = document.createElement('a');
   link.href = url;
-  link.textContent = name;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', name);
+  link.title = name;
+
+  link.innerHTML = SOCIAL_ICONS[name] || name;
+
   socialBox.appendChild(link);
 });
+
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
