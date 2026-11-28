@@ -72,22 +72,91 @@
       {title:'Catlog',category:'Creative Campaigns',year:'',description:'Creative communications designed for fashion businesses.',overview:'Creative storytelling and advertising concepts for fashion-business workflows.',cover:'',style:'catlog',color:'#fff'}
     ];
     const GROUPS=['Brand Identity','Creative Campaigns','Motion & AI Advertising'];
-    const TOOLS=[
-      {name:'Figma',url:'https://cdn.simpleicons.org/figma'},
-      {name:'Canva',url:'https://cdn.simpleicons.org/canva'},
-      {name:'CapCut',url:'https://cdn.simpleicons.org/capcut'},
-      {name:'Jitter',url:'https://cdn.simpleicons.org/jitter'},
-      {name:'ChatGPT',url:'https://cdn.simpleicons.org/openai'},
-      {name:'Base44',url:'https://cdn.simpleicons.org/base44'},
-      {name:'Claude',url:'https://cdn.simpleicons.org/claude'}
-    ];
-    const orbit=document.querySelector('#orbit');
-    TOOLS.forEach((tool,i)=>{
-      const element=document.createElement('div');element.className='software';element.title=tool.name;
-      const inner=document.createElement('div');inner.className='software-inner';inner.style.setProperty('--duration',`${5.5+i*.55}s`);inner.style.setProperty('--delay',`${-i*.8}s`);
-      const logo=document.createElement('img');logo.src=tool.url;logo.alt=tool.name+' logo';logo.loading='eager';
-      logo.onerror=()=>{logo.remove();const fallback=document.createElement('span');fallback.className='wordmark';fallback.textContent=tool.name;inner.appendChild(fallback)};
-      inner.appendChild(logo);element.appendChild(inner);const label=document.createElement('span');label.className='tool-label';label.textContent=tool.name;element.appendChild(label);orbit.appendChild(element);
+    
+const TOOLS = [
+  {name:'Figma',url:'https://cdn.simpleicons.org/figma'},
+  {name:'Canva',url:'https://cdn.simpleicons.org/canva'},
+  {name:'CapCut',url:'https://cdn.simpleicons.org/capcut'},
+  {name:'Jitter',url:'https://cdn.simpleicons.org/jitter'},
+  {name:'ChatGPT',url:'https://cdn.simpleicons.org/openai'},
+  {name:'Base44',url:'https://cdn.simpleicons.org/base44'},
+  {name:'Claude',url:'https://cdn.simpleicons.org/claude'}
+];
+
+const orbit = document.querySelector('#orbit');
+
+function renderSoftwareIcons() {
+  orbit.innerHTML = '';
+
+  TOOLS.forEach((tool,i) => {
+    const element = document.createElement('div');
+    element.className = 'software';
+    element.title = tool.name;
+
+    const inner = document.createElement('div');
+    inner.className = 'software-inner';
+    inner.style.setProperty('--duration', `${5.5+i*.55}s`);
+    inner.style.setProperty('--delay', `${-i*.8}s`);
+
+    const logo = document.createElement('img');
+    logo.src = tool.url;
+    logo.alt = tool.name + ' logo';
+    logo.loading = 'eager';
+
+    logo.onerror = () => {
+      logo.remove();
+      const fallback = document.createElement('span');
+      fallback.className = 'wordmark';
+      fallback.textContent = tool.name;
+      inner.appendChild(fallback);
+    };
+
+    inner.appendChild(logo);
+    element.appendChild(inner);
+
+    const label = document.createElement('span');
+    label.className = 'tool-label';
+    label.textContent = tool.name;
+
+    element.appendChild(label);
+    orbit.appendChild(element);
+  });
+}
+
+renderSoftwareIcons();
+
+async function loadSoftwareIcons() {
+  try {
+    const response = await fetch('/api/hero-icons', {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) throw new Error('Unable to load icons');
+
+    const savedIcons = await response.json();
+
+    if (!Array.isArray(savedIcons)) return;
+
+    savedIcons.forEach(saved => {
+      const tool = TOOLS.find(
+        t => t.name.toLowerCase() === saved.name.toLowerCase()
+      );
+
+      if (tool && saved.image_url) {
+        tool.url = saved.image_url;
+      }
+    });
+
+    renderSoftwareIcons();
+    positionOrbit();
+
+  } catch (error) {
+    console.warn('Using default icons:', error);
+  }
+}
+
+loadSoftwareIcons();
+
     });
     function positionOrbit(){const w=orbit.clientWidth,h=orbit.clientHeight;const icon=window.innerWidth<=480?42:window.innerWidth<=760?51:70;const rx=w/2-icon/2-7,ry=h/2-icon/2-9;document.querySelectorAll('.software').forEach((el,i)=>{const a=(-90+i*360/TOOLS.length)*Math.PI/180;el.style.left=`${w/2+Math.cos(a)*rx}px`;el.style.top=`${h/2+Math.sin(a)*ry}px`;});}
     window.addEventListener('resize',positionOrbit,{passive:true});positionOrbit();
