@@ -1,78 +1,763 @@
+
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#151515" />
-  <meta name="description" content="Daniel Ogunsanya — Brand Designer & Creative Strategist. Brand identity, campaigns, motion and AI-powered visuals." />
-  <title>Daniel Ogunsanya — Brand Designer & Creative Strategist</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root{font-family:Inter,system-ui,-apple-system,sans-serif;font-synthesis:none;scroll-behavior:smooth}
-    *{box-sizing:border-box}body{margin:0;overflow-x:hidden;transition:background .3s,color .3s}
-    html[data-theme=dark]{--bg:#151515;--fg:#f5f5f5;--muted:#aaa;--line:#353535;--surface:#222;--nav:rgba(30,30,30,.88);--tile:#262626;--shadow:rgba(0,0,0,.38);--spot:rgba(255,255,255,.045)}
-    html[data-theme=light]{--bg:#f8f8f8;--fg:#171717;--muted:#626262;--line:#ddd;--surface:#eee;--nav:rgba(255,255,255,.9);--tile:#fff;--shadow:rgba(0,0,0,.13);--spot:rgba(20,20,20,.045)}
-    body{background:var(--bg);color:var(--fg)}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #7faaff;outline-offset:4px}img{display:block;max-width:100%}
-    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}.nav-holder{position:fixed;top:20px;left:0;right:0;z-index:30;display:flex;justify-content:center;pointer-events:none}
-    .nav{pointer-events:auto;display:flex;align-items:center;gap:27px;border:1px solid var(--line);background:var(--nav);backdrop-filter:blur(22px);border-radius:100px;padding:9px 14px 9px 19px;box-shadow:0 14px 45px var(--shadow)}
-    .logo{width:92px;height:31px;display:flex;align-items:center;justify-content:flex-start;flex-shrink:0}.logo img{width:100%;height:100%;object-fit:contain;object-position:left center}.logo-fallback{font-size:10px;letter-spacing:.08em;font-weight:800;color:var(--muted);border:1px dashed var(--line);border-radius:5px;padding:5px;white-space:nowrap}
-    .navlinks{display:flex;gap:23px;align-items:center}.navlinks a{font-size:12px;color:var(--muted);font-weight:600;transition:color .2s}.navlinks a:hover{color:var(--fg)}.nav-actions{display:flex;gap:7px;align-items:center}.icon-btn{border:0;background:transparent;color:var(--fg);border-radius:50%;display:grid;place-items:center;width:38px;height:38px}.icon-btn:hover{background:var(--surface)}.icon-btn svg{height:18px;width:18px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.menu-btn{display:none}.mobile-menu{display:none}
-    .hero{position:relative;min-height:920px;padding:144px 0 105px;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 39% at 50% 37%,var(--spot),transparent 75%)}.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
-    .availability{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:100px;padding:9px 14px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.02em}.dot{width:7px;height:7px;border-radius:50%;background:#73a6ff;box-shadow:0 0 10px #73a6ff}
-    .orbit{position:relative;width:min(920px,100%);height:565px;margin:18px auto 0;isolation:isolate}.center-copy{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(630px,74%);z-index:3;pointer-events:none}.center-copy h1{font-size:clamp(42px,6.2vw,82px);line-height:1.06;letter-spacing:-.075em;font-weight:800;margin:0;color:var(--fg)}
-    .software{position:absolute;left:0;top:0;transform:translate(-50%,-50%);z-index:2;will-change:transform}.software-inner{width:70px;height:70px;display:grid;place-items:center;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(140deg,rgba(255,255,255,.26),transparent 35%),linear-gradient(155deg,#555,#2e2e2e 62%,#1c1c1c);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 2px 2px rgba(255,255,255,.25),inset 0 -5px 9px rgba(0,0,0,.3),0 13px 24px var(--shadow);animation:bob var(--duration,7s) ease-in-out infinite alternate;animation-delay:var(--delay,0s);transition:box-shadow .2s,scale .2s}.software-inner:before{content:"";position:absolute;left:8%;right:8%;top:5%;height:44%;border-radius:14px 14px 50% 50%;background:linear-gradient(rgba(255,255,255,.26),transparent);pointer-events:none}.software-inner:hover{scale:1.09;box-shadow:inset 0 2px 3px rgba(255,255,255,.3),0 18px 30px var(--shadow)}.software img{width:39px;height:39px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.16))}.software .wordmark{font-size:10px;font-weight:800;color:#fff;letter-spacing:-.035em;position:relative;z-index:1}.software .tool-label{position:absolute;bottom:-23px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);opacity:0;transition:opacity .2s;white-space:nowrap}.software:hover .tool-label{opacity:1}@keyframes bob{from{transform:translate(-3px,3px)}to{transform:translate(3px,-7px)}}
-    .hero-bottom{width:min(625px,100%);margin-top:-7px}.hero-bottom p{font-size:15px;line-height:1.85;color:var(--muted);margin:0 auto 24px}.hero-bottom strong{color:var(--fg)}.pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:15px;background:var(--fg);color:var(--bg);border-radius:100px;padding:15px 23px;font-size:13px;font-weight:700;transition:transform .2s}.pill-btn:hover{transform:translateY(-3px)}
-    section{scroll-margin-top:110px}.section{padding:100px 0}.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 16px}.section h2{font-size:clamp(37px,5vw,66px);letter-spacing:-.065em;line-height:1.08;margin:0 0 18px}.section-intro{max-width:630px;line-height:1.8;color:var(--muted);font-size:15px;margin:0 0 48px}
-    .work-group{margin-top:58px}.group-header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:24px;border-top:1px solid var(--line);padding-top:20px}.group-header h3{margin:0;font-size:21px;letter-spacing:-.04em}.group-header span{font-size:12px;color:var(--muted)}.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
-    .project{display:block;text-align:left;border:0;background:none;color:var(--fg);padding:0;width:100%}.project-visual{position:relative;aspect-ratio:1.35;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .25s}.project:hover .project-visual{transform:translateY(-5px)}.project-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.project-visual .placeholder{padding:25px;text-align:center;font-size:clamp(27px,4vw,46px);font-weight:800;letter-spacing:-.07em}.project-visual .placeholder small{display:block;font-size:11px;letter-spacing:.04em;margin-top:12px;font-weight:500;opacity:.7}.project-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px}.project-meta h4{font-size:21px;letter-spacing:-.04em;margin:0}.project-meta span{font-size:18px}.project-desc{font-size:12px;line-height:1.7;color:var(--muted);margin:7px 0 0}.project-placeholder{background:linear-gradient(125deg,#0b275d,#246eec 70%,#4c9bfb);color:white}.project-placeholder.flocc{background:linear-gradient(125deg,#181818,#e25557);color:#fff}.project-placeholder.catlog{background:linear-gradient(125deg,#38292d,#d1a28a);color:#fff}
-    .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:start}.about-copy{font-size:16px;line-height:1.95;color:var(--muted)}.about-copy strong{color:var(--fg)}.services{display:grid;gap:18px}.service{border:1px solid var(--line);border-radius:15px;padding:23px}.service h3{font-size:16px;margin:0 0 10px}.service p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
-    .contact{text-align:center;padding:135px 0 115px;border-top:1px solid var(--line)}.contact h2{font-size:clamp(45px,7vw,90px);letter-spacing:-.075em;margin:0 auto 18px;line-height:1.05}.contact p{max-width:560px;margin:0 auto 30px;color:var(--muted);line-height:1.8}.email-btn{font-weight:800;font-size:clamp(24px,4vw,54px);letter-spacing:-.05em;border:1px solid var(--fg);border-radius:100px;display:inline-flex;align-items:center;gap:25px;padding:19px 32px;transition:background .25s,color .25s}.email-btn:hover{background:var(--fg);color:var(--bg)}.socials{margin-top:32px;display:flex;gap:12px;justify-content:center}.socials a{font-size:12px;border:1px solid var(--line);border-radius:50px;padding:12px 16px}.socials a:hover{background:var(--surface)}.footer{padding:26px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
-    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;display:none;place-items:center;padding:20px}.modal-backdrop.open{display:grid}.modal{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:22px;width:min(790px,100%);max-height:90vh;overflow:auto;padding:34px;position:relative}.modal h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.06em;margin:8px 0 13px}.modal p{line-height:1.8;color:var(--muted)}.close-modal{position:absolute;top:15px;right:15px}.modal-visual{height:230px;display:grid;place-items:center;border-radius:15px;margin-top:24px;padding:25px;font-size:26px;font-weight:800;text-align:center}.modal h3{margin-top:30px}.modal-note{font-size:12px}
-    @media(max-width:760px){.wrap{width:min(100% - 34px,600px)}.nav-holder{top:14px}.nav{gap:13px;padding:7px 12px 7px 16px}.logo{width:85px;height:29px}.navlinks{display:none}.menu-btn{display:grid}.mobile-menu{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:var(--nav);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:18px;padding:8px;width:180px;box-shadow:0 15px 35px var(--shadow);z-index:40}.mobile-menu.open{display:grid}.mobile-menu a{padding:13px 15px;font-size:13px;font-weight:600;border-radius:12px}.mobile-menu a:hover{background:var(--surface)}.hero{min-height:0;padding:126px 0 85px}.orbit{height:410px;margin-top:10px}.center-copy{width:68%}.center-copy h1{font-size:clamp(30px,6.9vw,49px);line-height:1.1;letter-spacing:-.07em}.software-inner{width:51px;height:51px;border-radius:15px}.software img{width:29px;height:29px}.hero-bottom{margin-top:0}.hero-bottom p{font-size:13px;line-height:1.8}.section{padding:68px 0}.projects{gap:19px}.project-meta h4{font-size:17px}.about-grid{grid-template-columns:1fr;gap:30px}.contact{padding:90px 0}.footer{gap:15px}}
-    @media(max-width:480px){.hero{padding-top:121px}.orbit{height:355px;width:100%}.center-copy{width:66%}.center-copy h1{font-size:clamp(27px,8vw,36px)}.software-inner{width:42px;height:42px;border-radius:13px}.software img{width:25px;height:25px}.software .wordmark{font-size:8px}.projects{grid-template-columns:1fr}.section h2{font-size:43px}.group-header h3{font-size:18px}.contact h2{font-size:49px}.email-btn{font-size:28px}.footer{flex-direction:column}.modal{padding:23px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#151515">
+<meta name="description" content="Daniel Ogunsanya — Brand Designer & Creative Strategist">
+<title>Daniel Ogunsanya — Brand Designer & Creative Strategist</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  transition: background .3s, color .3s;
+}
+html[data-theme="dark"] {
+  --bg: #151515;
+  --fg: #f5f5f5;
+  --muted: #aaa;
+  --line: #353535;
+  --surface: #222;
+  --nav: rgba(30,30,30,.88);
+  --shadow: rgba(0,0,0,.38);
+}
+html[data-theme="light"] {
+  --bg: #f8f8f8;
+  --fg: #171717;
+  --muted: #626262;
+  --line: #ddd;
+  --surface: #eee;
+  --nav: rgba(255,255,255,.9);
+  --shadow: rgba(0,0,0,.13);
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #7faaff;
+  outline-offset: 4px;
+}
+img { display: block; max-width: 100%; }
+.wrap { width: min(1160px, calc(100% - 44px)); margin: auto; }
+
+/* NAVIGATION */
+.nav-holder {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  border: 1px solid var(--line);
+  background: var(--nav);
+  backdrop-filter: blur(22px);
+  border-radius: 100px;
+  padding: 9px 14px 9px 19px;
+  box-shadow: 0 14px 45px var(--shadow);
+}
+.logo {
+  width: 92px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+.logo-fallback {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 5px;
+  padding: 5px;
+}
+.navlinks { display: flex; gap: 23px; align-items: center; }
+.navlinks a {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.navlinks a:hover { color: var(--fg); }
+.nav-actions { display: flex; gap: 7px; align-items: center; }
+.icon-btn {
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+}
+.icon-btn:hover { background: var(--surface); }
+.icon-btn svg {
+  height: 18px;
+  width: 18px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.menu-btn, .mobile-menu { display: none; }
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 920px;
+  padding: 144px 0 105px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse 50% 39% at 50% 37%,
+    rgba(255,255,255,.045),
+    transparent 75%
+  );
+}
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.availability {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 100px;
+  padding: 9px 14px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #73a6ff;
+  box-shadow: 0 0 10px #73a6ff;
+}
+.orbit {
+  position: relative;
+  width: min(920px,100%);
+  height: 565px;
+  margin: 18px auto 0;
+  isolation: isolate;
+}
+.center-copy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(630px,74%);
+  z-index: 3;
+  pointer-events: none;
+}
+.center-copy h1 {
+  font-size: clamp(42px,6.2vw,82px);
+  line-height: 1.06;
+  letter-spacing: -.075em;
+  font-weight: 800;
+  margin: 0;
+  color: var(--fg);
+}
+
+/* GLOSSY SOFTWARE ICONS */
+.software {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+}
+.software-inner {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(140deg,rgba(255,255,255,.26),transparent 35%),
+    linear-gradient(155deg,#555,#2e2e2e 62%,#1c1c1c);
+  border: 1px solid rgba(255,255,255,.3);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.25),
+    inset 0 -5px 9px rgba(0,0,0,.3),
+    0 13px 24px var(--shadow);
+  animation: bob var(--duration,7s) ease-in-out infinite alternate;
+  animation-delay: var(--delay,0s);
+  transition: scale .2s, box-shadow .2s;
+}
+.software-inner::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 5%;
+  height: 44%;
+  border-radius: 14px 14px 50% 50%;
+  background: linear-gradient(rgba(255,255,255,.26),transparent);
+  pointer-events: none;
+}
+.software-inner:hover {
+  scale: 1.09;
+  box-shadow: 0 18px 30px var(--shadow);
+}
+.software img {
+  width: 39px;
+  height: 39px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.16));
+}
+.wordmark {
+  font-size: 10px;
+  font-weight: 800;
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+.tool-label {
+  position: absolute;
+  bottom: -23px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0;
+  white-space: nowrap;
+}
+.software:hover .tool-label { opacity: 1; }
+@keyframes bob {
+  from { transform: translate(-3px,3px); }
+  to { transform: translate(3px,-7px); }
+}
+.hero-bottom {
+  width: min(625px,100%);
+  margin-top: -7px;
+}
+.hero-bottom p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0 auto 24px;
+}
+.hero-bottom strong { color: var(--fg); }
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 100px;
+  padding: 15px 23px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* PORTFOLIO */
+section { scroll-margin-top: 110px; }
+.section { padding: 100px 0; }
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.section h2 {
+  font-size: clamp(37px,5vw,66px);
+  letter-spacing: -.065em;
+  line-height: 1.08;
+  margin: 0 0 18px;
+}
+.section-intro {
+  max-width: 630px;
+  line-height: 1.8;
+  color: var(--muted);
+  font-size: 15px;
+}
+.work-group { margin-top: 58px; }
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.group-header h3 { margin: 0; font-size: 21px; }
+.group-header span { font-size: 12px; color: var(--muted); }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 30px;
+}
+.project {
+  display: block;
+  text-align: left;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  padding: 0;
+  width: 100%;
+}
+.project-visual {
+  position: relative;
+  aspect-ratio: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: transform .25s;
+}
+.project:hover .project-visual { transform: translateY(-5px); }
+.project-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-visual .placeholder {
+  padding: 25px;
+  text-align: center;
+  font-size: 40px;
+  font-weight: 800;
+}
+.project-visual small {
+  display: block;
+  font-size: 11px;
+  margin-top: 12px;
+  font-weight: 500;
+}
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 17px;
+}
+.project-meta h4 { font-size: 21px; margin: 0; }
+.project-desc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.project-placeholder {
+  background: linear-gradient(125deg,#0b275d,#246eec 70%,#4c9bfb);
+  color: white;
+}
+.project-placeholder.flocc {
+  background: linear-gradient(125deg,#181818,#e25557);
+}
+.project-placeholder.catlog {
+  background: linear-gradient(125deg,#38292d,#d1a28a);
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 80px;
+}
+.about-copy {
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--muted);
+}
+.about-copy strong { color: var(--fg); }
+.services { display: grid; gap: 18px; }
+.service {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 23px;
+}
+.service h3 { font-size: 16px; margin: 0 0 10px; }
+.service p {
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* CONTACT */
+.contact {
+  text-align: center;
+  padding: 135px 0 115px;
+  border-top: 1px solid var(--line);
+}
+.contact h2 {
+  font-size: clamp(45px,7vw,90px);
+  letter-spacing: -.075em;
+  line-height: 1.05;
+}
+.contact p {
+  max-width: 560px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.email-btn {
+  font-weight: 800;
+  font-size: clamp(24px,4vw,54px);
+  border: 1px solid var(--fg);
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 19px 32px;
+}
+.email-btn:hover { background: var(--fg); color: var(--bg); }
+.socials {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.socials a {
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  padding: 12px 16px;
+}
+.footer {
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* PROJECT MODAL */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.78);
+  z-index: 60;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: grid; }
+.modal {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  width: min(790px,100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 34px;
+  position: relative;
+}
+.modal h2 { font-size: 40px; }
+.modal p { line-height: 1.8; color: var(--muted); }
+.close-modal { position: absolute; top: 15px; right: 15px; }
+.modal-visual {
+  height: 230px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  margin-top: 24px;
+  padding: 25px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* RESPONSIVE */
+@media(max-width:760px) {
+  .wrap { width: min(100% - 34px,600px); }
+  .nav-holder { top: 14px; }
+  .nav { gap: 13px; padding: 7px 12px 7px 16px; }
+  .logo { width: 85px; height: 29px; }
+  .navlinks { display: none; }
+  .menu-btn { display: grid; }
+  .mobile-menu {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--nav);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 8px;
+    width: 180px;
+    box-shadow: 0 15px 35px var(--shadow);
+    z-index: 40;
+  }
+  .mobile-menu.open { display: grid; }
+  .mobile-menu a { padding: 13px 15px; font-size: 13px; }
+  .hero { min-height: 0; padding: 126px 0 85px; }
+  .orbit { height: 410px; margin-top: 10px; }
+  .center-copy { width: 68%; }
+  .center-copy h1 {
+    font-size: clamp(30px,6.9vw,49px);
+    line-height: 1.1;
+  }
+  .software-inner {
+    width: 51px;
+    height: 51px;
+    border-radius: 15px;
+  }
+  .software img { width: 29px; height: 29px; }
+  .hero-bottom { margin-top: 0; }
+  .hero-bottom p { font-size: 13px; }
+  .section { padding: 68px 0; }
+  .projects { gap: 19px; }
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .contact { padding: 90px 0; }
+}
+@media(max-width:480px) {
+  .hero { padding-top: 121px; }
+  .orbit { height: 355px; width: 100%; }
+  .center-copy { width: 66%; }
+  .center-copy h1 { font-size: clamp(27px,8vw,36px); }
+  .software-inner {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+  .software img { width: 25px; height: 25px; }
+  .software .wordmark { font-size: 8px; }
+  .projects { grid-template-columns: 1fr; }
+  .section h2 { font-size: 43px; }
+  .contact h2 { font-size: 49px; }
+  .email-btn { font-size: 28px; }
+  .footer { flex-direction: column; gap: 15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="nav-holder"><nav class="nav" aria-label="Main navigation">
-    <a class="logo" href="#home" aria-label="Home"><img id="brandLogo" src="logo-dark.svg" alt="Daniel Ogunsanya logo" /><span class="logo-fallback" id="logoFallback" hidden>ADD YOUR SVG</span></a>
-    <div class="navlinks"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-    <div class="nav-actions">
-      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark and light mode"><svg id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+
+<header class="nav-holder">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="logo" href="#home" aria-label="Home">
+      <img id="brandLogo" src="logo-dark.svg" alt="Daniel Ogunsanya logo">
+      <span class="logo-fallback" id="logoFallback" hidden>ADD YOUR SVG</span>
+    </a>
+
+    <div class="navlinks">
+      <a href="#works">Works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
-  </nav></header>
-  <div class="mobile-menu" id="mobileMenu"><a href="#works">Works</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  <main>
-    <section class="hero" id="home"><div class="wrap hero-inner">
-      <span class="availability"><span class="dot"></span>Available for Work</span>
-      <div class="orbit" id="orbit" aria-label="Creative tools: Figma, Canva, CapCut, Jitter, ChatGPT, Base44 and Claude">
-        <div class="center-copy"><h1>I design brands and create campaigns.</h1></div>
+
+    <div class="nav-actions">
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24"></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#works">Works</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="wrap hero-inner">
+
+    <span class="availability">
+      <span class="dot"></span>
+      Available for Work
+    </span>
+
+    <div class="orbit" id="orbit">
+      <div class="center-copy">
+        <h1>I design brands and create campaigns.</h1>
       </div>
-      <div class="hero-bottom"><p>I'm a <strong>Brand Designer &amp; Creative Strategist</strong>, helping businesses build distinctive brand identities, tell compelling stories and create impactful visual experiences through <strong>branding, design, motion and AI.</strong></p><a href="#works" class="pill-btn">Explore My Work <span aria-hidden="true">↗</span></a></div>
-    </div></section>
-    <section id="works" class="section"><div class="wrap"><p class="eyebrow">Selected Work / Portfolio</p><h2>Ideas made visible.</h2><p class="section-intro">A selection of brand identities, creative campaigns and motion-led visual experiences. Replace the sample project covers with your real work.</p><div id="workGroups"></div></div></section>
-    <section id="about" class="section"><div class="wrap about-grid"><div><p class="eyebrow">About Me</p><h2>Designing with purpose. Creating with impact.</h2><p class="about-copy">I'm <strong>Daniel Ogunsanya</strong>, a Brand Designer &amp; Creative Strategist combining creativity, visual storytelling and emerging tools to build distinctive brands and compelling campaigns. I work across <strong>branding, design, motion and AI</strong> to create thoughtful visual experiences that help businesses communicate clearly.</p></div><div class="services"><div class="service"><h3>Brand Identity &amp; Visual Systems</h3><p>Distinctive logos, identities and cohesive visual languages built for real-world use.</p></div><div class="service"><h3>Creative Direction &amp; Campaigns</h3><p>Campaign concepts, advertising artwork and visual storytelling that communicate ideas clearly.</p></div><div class="service"><h3>Motion &amp; AI Advertising</h3><p>Motion design and AI-assisted visual production for engaging creative experiences.</p></div></div></div></section>
-    <section id="contact" class="contact"><div class="wrap"><p class="eyebrow">Let's Collaborate</p><h2>Have a project<br/>in mind?</h2><p>Let's bring your ideas to life through thoughtful design and creative storytelling.</p><a class="email-btn" id="emailLink" href="mailto:YOUR_EMAIL@example.com">Send an email <span aria-hidden="true">↗</span></a><div class="socials" id="socials"></div></div></section>
-  </main>
-  <footer class="wrap footer"><span>© <span id="year"></span> Daniel Ogunsanya</span><span>Brand Designer &amp; Creative Strategist</span></footer>
-  <div class="modal-backdrop" id="modalBackdrop"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="icon-btn close-modal" id="closeModal" aria-label="Close project">✕</button><p class="eyebrow" id="modalCategory"></p><h2 id="modalTitle"></h2><p id="modalDescription"></p><div id="modalVisual" class="modal-visual project-placeholder"></div><h3>Project Overview</h3><p id="modalOverview"></p><p class="modal-note">Add your real case study images and details to the project data in this file.</p></article></div>
-  <script>
-    // EDIT THESE SETTINGS. Social links appear ONLY when you supply a real URL.
-    const SETTINGS = {
-      email: 'YOUR_EMAIL@example.com',
-      socials: { Instagram:'', LinkedIn:'', Behance:'', X:'', WhatsApp:'' }
-    };
-    // EDIT PROJECTS HERE. Set cover to the image filename, e.g. 'images/unifiedpod.jpg'.
-    const PROJECTS = [
-      {title:'UnifiedPod',category:'Brand Identity',year:'',description:'A modern visual identity built around unity, structure and growth.',overview:'A distinctive visual identity for a social media agency, including logo design, typography, a blue-led colour system and digital and physical applications.',cover:'',style:'',color:'#fff'},
-      {title:'FLOCC',category:'Brand Identity',year:'',description:'A visual system for accessible, conversational financial protection.',overview:'Brand identity and visual communication for a service helping people navigate financial protection decisions.',cover:'',style:'flocc',color:'#fff'},
-      {title:'Catlog',category:'Creative Campaigns',year:'',description:'Creative communications designed for fashion businesses.',overview:'Creative storytelling and advertising concepts for fashion-business workflows.',cover:'',style:'catlog',color:'#fff'}
-    ];
-    const GROUPS=['Brand Identity','Creative Campaigns','Motion & AI Advertising'];
-    
+    </div>
+
+    <div class="hero-bottom">
+      <p>
+        I'm a <strong>Brand Designer &amp; Creative Strategist</strong>,
+        helping businesses build distinctive brand identities,
+        tell compelling stories and create impactful visual
+        experiences through
+        <strong>branding, design, motion and AI.</strong>
+      </p>
+
+      <a href="#works" class="pill-btn">
+        Explore My Work ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section id="works" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Selected Work / Portfolio</p>
+    <h2>Ideas made visible.</h2>
+    <p class="section-intro">
+      A selection of brand identities, creative campaigns
+      and motion-led visual experiences.
+    </p>
+    <div id="workGroups"></div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">About Me</p>
+      <h2>Designing with purpose. Creating with impact.</h2>
+      <p class="about-copy">
+        I'm <strong>Daniel Ogunsanya</strong>, a Brand Designer
+        &amp; Creative Strategist combining creativity,
+        visual storytelling and emerging tools to build distinctive
+        brands and compelling campaigns.
+        I work across <strong>branding, design, motion and AI</strong>
+        to create thoughtful visual experiences.
+      </p>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <h3>Brand Identity &amp; Visual Systems</h3>
+        <p>Distinctive logos, identities and cohesive visual languages.</p>
+      </div>
+      <div class="service">
+        <h3>Creative Direction &amp; Campaigns</h3>
+        <p>Campaign concepts, advertising artwork and visual storytelling.</p>
+      </div>
+      <div class="service">
+        <h3>Motion &amp; AI Advertising</h3>
+        <p>Motion design and AI-assisted visual production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Let's Collaborate</p>
+    <h2>Have a project<br>in mind?</h2>
+    <p>Let's bring your ideas to life through thoughtful design and creative storytelling.</p>
+
+    <a class="email-btn" id="emailLink" href="#contact">
+      Send an email ↗
+    </a>
+
+    <div class="socials" id="socials"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year"></span> Daniel Ogunsanya</span>
+  <span>Brand Designer &amp; Creative Strategist</span>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <article class="modal" role="dialog" aria-modal="true">
+    <button class="icon-btn close-modal" id="closeModal" aria-label="Close project">✕</button>
+    <p class="eyebrow" id="modalCategory"></p>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <div id="modalVisual" class="modal-visual project-placeholder"></div>
+    <h3>Project Overview</h3>
+    <p id="modalOverview"></p>
+  </article>
+</div>
+
+<script>
+
+/* CONTACT SETTINGS */
+const SETTINGS = {
+  email: 'YOUR_EMAIL@example.com',
+  socials: {
+    Instagram: '',
+    LinkedIn: '',
+    Behance: '',
+    X: '',
+    WhatsApp: ''
+  }
+};
+
+/* PORTFOLIO PROJECTS */
+const PROJECTS = [
+  {
+    title: 'UnifiedPod',
+    category: 'Brand Identity',
+    year: '',
+    description: 'A modern visual identity built around unity, structure and growth.',
+    overview: 'A distinctive visual identity for a social media agency.',
+    cover: '',
+    style: ''
+  },
+  {
+    title: 'FLOCC',
+    category: 'Brand Identity',
+    year: '',
+    description: 'A visual system for accessible, conversational financial protection.',
+    overview: 'Brand identity and visual communication for FLOCC.',
+    cover: '',
+    style: 'flocc'
+  },
+  {
+    title: 'Catlog',
+    category: 'Creative Campaigns',
+    year: '',
+    description: 'Creative communications designed for fashion businesses.',
+    overview: 'Creative storytelling and advertising concepts.',
+    cover: '',
+    style: 'catlog'
+  }
+];
+
+const GROUPS = [
+  'Brand Identity',
+  'Creative Campaigns',
+  'Motion & AI Advertising'
+];
+
+/* SEVEN CREATIVE SOFTWARE TOOLS */
 const TOOLS = [
   {name:'Figma',url:'https://cdn.simpleicons.org/figma'},
   {name:'Canva',url:'https://cdn.simpleicons.org/canva'},
@@ -83,12 +768,13 @@ const TOOLS = [
   {name:'Claude',url:'https://cdn.simpleicons.org/claude'}
 ];
 
-const orbit = document.querySelector('#orbit');
+const orbit = document.getElementById('orbit');
 
+/* RENDER SOFTWARE ICONS */
 function renderSoftwareIcons() {
-  orbit.innerHTML = '';
+  orbit.querySelectorAll('.software').forEach(el => el.remove());
 
-  TOOLS.forEach((tool,i) => {
+  TOOLS.forEach((tool, i) => {
     const element = document.createElement('div');
     element.className = 'software';
     element.title = tool.name;
@@ -101,7 +787,6 @@ function renderSoftwareIcons() {
     const logo = document.createElement('img');
     logo.src = tool.url;
     logo.alt = tool.name + ' logo';
-    logo.loading = 'eager';
 
     logo.onerror = () => {
       logo.remove();
@@ -117,21 +802,49 @@ function renderSoftwareIcons() {
     const label = document.createElement('span');
     label.className = 'tool-label';
     label.textContent = tool.name;
-
     element.appendChild(label);
+
     orbit.appendChild(element);
+  });
+
+  positionOrbit();
+}
+
+/* RESPONSIVE CIRCULAR POSITIONING */
+function positionOrbit() {
+  const w = orbit.clientWidth;
+  const h = orbit.clientHeight;
+
+  const icon = window.innerWidth <= 480
+    ? 42
+    : window.innerWidth <= 760
+      ? 51
+      : 70;
+
+  const rx = w / 2 - icon / 2 - 7;
+  const ry = h / 2 - icon / 2 - 9;
+
+  orbit.querySelectorAll('.software').forEach((el, i) => {
+    const angle = (-90 + i * 360 / TOOLS.length) * Math.PI / 180;
+
+    el.style.left = `${w/2 + Math.cos(angle)*rx}px`;
+    el.style.top = `${h/2 + Math.sin(angle)*ry}px`;
   });
 }
 
+window.addEventListener('resize', positionOrbit, {passive:true});
 renderSoftwareIcons();
 
+/* LOAD ICON URLS FROM SUPABASE */
 async function loadSoftwareIcons() {
   try {
     const response = await fetch('/api/hero-icons', {
       cache: 'no-store'
     });
 
-    if (!response.ok) throw new Error('Unable to load icons');
+    if (!response.ok) {
+      throw new Error('Unable to load software icons');
+    }
 
     const savedIcons = await response.json();
 
@@ -139,7 +852,7 @@ async function loadSoftwareIcons() {
 
     savedIcons.forEach(saved => {
       const tool = TOOLS.find(
-        t => t.name.toLowerCase() === saved.name.toLowerCase()
+        t => t.name.toLowerCase() === String(saved.name).toLowerCase()
       );
 
       if (tool && saved.image_url) {
@@ -148,7 +861,6 @@ async function loadSoftwareIcons() {
     });
 
     renderSoftwareIcons();
-    positionOrbit();
 
   } catch (error) {
     console.warn('Using default icons:', error);
@@ -157,16 +869,201 @@ async function loadSoftwareIcons() {
 
 loadSoftwareIcons();
 
-    });
-    function positionOrbit(){const w=orbit.clientWidth,h=orbit.clientHeight;const icon=window.innerWidth<=480?42:window.innerWidth<=760?51:70;const rx=w/2-icon/2-7,ry=h/2-icon/2-9;document.querySelectorAll('.software').forEach((el,i)=>{const a=(-90+i*360/TOOLS.length)*Math.PI/180;el.style.left=`${w/2+Math.cos(a)*rx}px`;el.style.top=`${h/2+Math.sin(a)*ry}px`;});}
-    window.addEventListener('resize',positionOrbit,{passive:true});positionOrbit();
-    function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('daniel-theme',t)}catch(e){}document.getElementById('brandLogo').src=t==='dark'?'logo-dark.svg':'logo-light.svg';document.getElementById('themeIcon').innerHTML=t==='dark'?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>':'<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';}
-    let saved='dark';try{saved=localStorage.getItem('daniel-theme')||'dark'}catch(e){}setTheme(saved==='light'?'light':'dark');document.getElementById('themeToggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-    const logo=document.getElementById('brandLogo');logo.onerror=()=>{logo.hidden=true;document.getElementById('logoFallback').hidden=false};logo.onload=()=>{logo.hidden=false;document.getElementById('logoFallback').hidden=true};
-    const menu=document.getElementById('mobileMenu'),menuBtn=document.getElementById('menuToggle');function closeMenu(){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}menuBtn.onclick=()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))};menu.querySelectorAll('a').forEach(a=>a.onclick=closeMenu);document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!menuBtn.contains(e.target))closeMenu()});
-    const groups=document.getElementById('workGroups');GROUPS.forEach((category,i)=>{const matches=PROJECTS.filter(p=>p.category===category);if(!matches.length)return;const sec=document.createElement('div');sec.className='work-group';const header=document.createElement('div');header.className='group-header';const title=document.createElement('h3');title.textContent=`0${i+1} / ${category}`;header.appendChild(title);const count=document.createElement('span');count.textContent=`${matches.length} project${matches.length===1?'':'s'}`;header.appendChild(count);sec.appendChild(header);const grid=document.createElement('div');grid.className='projects';matches.forEach(p=>{const b=document.createElement('button');b.className='project';b.type='button';const v=document.createElement('div');v.className='project-visual project-placeholder '+(p.style||'');if(p.cover){const im=document.createElement('img');im.src=p.cover;im.alt=p.title+' cover';im.loading='lazy';v.appendChild(im)}else{const ph=document.createElement('div');ph.className='placeholder';ph.textContent=p.title;const small=document.createElement('small');small.textContent='REPLACE WITH YOUR PROJECT IMAGE';ph.appendChild(small);v.appendChild(ph)}b.appendChild(v);const meta=document.createElement('div');meta.className='project-meta';const h=document.createElement('h4');h.textContent=p.title;meta.appendChild(h);const arrow=document.createElement('span');arrow.textContent='↗';meta.appendChild(arrow);b.appendChild(meta);const desc=document.createElement('p');desc.className='project-desc';desc.textContent=p.description+(p.year?' · '+p.year:'');b.appendChild(desc);b.onclick=()=>openProject(p);grid.appendChild(b)});sec.appendChild(grid);groups.appendChild(sec)});
-    const backdrop=document.getElementById('modalBackdrop');function openProject(p){document.getElementById('modalTitle').textContent=p.title;document.getElementById('modalCategory').textContent=p.category;document.getElementById('modalDescription').textContent=p.description;document.getElementById('modalOverview').textContent=p.overview;const v=document.getElementById('modalVisual');v.className='modal-visual project-placeholder '+(p.style||'');v.textContent=p.title;if(p.cover){v.style.backgroundImage=`url(${JSON.stringify(p.cover)})`;v.style.backgroundSize='cover';v.style.backgroundPosition='center';v.textContent=''}else{v.style.backgroundImage='none'}backdrop.classList.add('open');document.body.style.overflow='hidden'}function closeProject(){backdrop.classList.remove('open');document.body.style.overflow=''}document.getElementById('closeModal').onclick=closeProject;backdrop.onclick=e=>{if(e.target===backdrop)closeProject()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProject();closeMenu()}});
-    const email=document.getElementById('emailLink');if(SETTINGS.email&&!SETTINGS.email.startsWith('YOUR_'))email.href='mailto:'+SETTINGS.email;else email.href='#contact';const socialBox=document.getElementById('socials');Object.entries(SETTINGS.socials).forEach(([name,url])=>{if(!/^https?:\/\//i.test(url))return;const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer';socialBox.appendChild(a)});document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
+/* DARK AND LIGHT MODE */
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('daniel-theme', theme);
+
+  const brandLogo = document.getElementById('brandLogo');
+  brandLogo.src = theme === 'dark'
+    ? 'logo-dark.svg'
+    : 'logo-light.svg';
+
+  document.getElementById('themeIcon').innerHTML =
+    theme === 'dark'
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/>'
+    : '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';
+}
+
+setTheme(localStorage.getItem('daniel-theme') || 'dark');
+
+document.getElementById('themeToggle').onclick = () => {
+  const current = document.documentElement.dataset.theme;
+  setTheme(current === 'dark' ? 'light' : 'dark');
+};
+
+const brandLogo = document.getElementById('brandLogo');
+brandLogo.onerror = () => {
+  brandLogo.hidden = true;
+  document.getElementById('logoFallback').hidden = false;
+};
+brandLogo.onload = () => {
+  brandLogo.hidden = false;
+  document.getElementById('logoFallback').hidden = true;
+};
+
+/* MOBILE MENU */
+const menu = document.getElementById('mobileMenu');
+const menuBtn = document.getElementById('menuToggle');
+
+function closeMenu() {
+  menu.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+menuBtn.onclick = () => {
+  const open = menu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+};
+
+menu.querySelectorAll('a').forEach(a => a.onclick = closeMenu);
+
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+});
+
+/* SELECTED WORKS */
+const groups = document.getElementById('workGroups');
+
+GROUPS.forEach((category, i) => {
+  const matches = PROJECTS.filter(p => p.category === category);
+  if (!matches.length) return;
+
+  const section = document.createElement('div');
+  section.className = 'work-group';
+
+  const header = document.createElement('div');
+  header.className = 'group-header';
+
+  const title = document.createElement('h3');
+  title.textContent = `0${i+1} / ${category}`;
+  header.appendChild(title);
+
+  const count = document.createElement('span');
+  count.textContent = `${matches.length} projects`;
+  header.appendChild(count);
+
+  section.appendChild(header);
+
+  const grid = document.createElement('div');
+  grid.className = 'projects';
+
+  matches.forEach(project => {
+    const button = document.createElement('button');
+    button.className = 'project';
+
+    const visual = document.createElement('div');
+    visual.className = 'project-visual project-placeholder ' + (project.style || '');
+
+    if (project.cover) {
+      const img = document.createElement('img');
+      img.src = project.cover;
+      img.alt = project.title;
+      visual.appendChild(img);
+    } else {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'placeholder';
+      placeholder.textContent = project.title;
+
+      const small = document.createElement('small');
+      small.textContent = 'REPLACE WITH YOUR PROJECT IMAGE';
+      placeholder.appendChild(small);
+      visual.appendChild(placeholder);
+    }
+
+    button.appendChild(visual);
+
+    const meta = document.createElement('div');
+    meta.className = 'project-meta';
+
+    const heading = document.createElement('h4');
+    heading.textContent = project.title;
+    meta.appendChild(heading);
+
+    const arrow = document.createElement('span');
+    arrow.textContent = '↗';
+    meta.appendChild(arrow);
+
+    button.appendChild(meta);
+
+    const description = document.createElement('p');
+    description.className = 'project-desc';
+    description.textContent = project.description;
+    button.appendChild(description);
+
+    button.onclick = () => openProject(project);
+    grid.appendChild(button);
+  });
+
+  section.appendChild(grid);
+  groups.appendChild(section);
+});
+
+/* PROJECT MODAL */
+const backdrop = document.getElementById('modalBackdrop');
+
+function openProject(project) {
+  document.getElementById('modalTitle').textContent = project.title;
+  document.getElementById('modalCategory').textContent = project.category;
+  document.getElementById('modalDescription').textContent = project.description;
+  document.getElementById('modalOverview').textContent = project.overview;
+
+  const visual = document.getElementById('modalVisual');
+  visual.textContent = project.cover ? '' : project.title;
+  visual.style.backgroundImage = project.cover
+    ? `url("${project.cover}")`
+    : 'none';
+  visual.style.backgroundSize = 'cover';
+  visual.style.backgroundPosition = 'center';
+
+  backdrop.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProject() {
+  backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('closeModal').onclick = closeProject;
+backdrop.onclick = e => {
+  if (e.target === backdrop) closeProject();
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeProject();
+    closeMenu();
+  }
+});
+
+/* EMAIL AND SOCIAL LINKS */
+const emailLink = document.getElementById('emailLink');
+
+if (SETTINGS.email && !SETTINGS.email.startsWith('YOUR_')) {
+  emailLink.href = 'mailto:' + SETTINGS.email;
+}
+
+const socialBox = document.getElementById('socials');
+
+Object.entries(SETTINGS.socials).forEach(([name, url]) => {
+  if (!/^https?:\/\//i.test(url)) return;
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = name;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  socialBox.appendChild(link);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
 </body>
 </html>
+
+    
+ 
+    
+   
